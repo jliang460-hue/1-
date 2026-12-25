@@ -4,7 +4,8 @@ TO_SPACE=bytes.maketrans(b'abcdefghijklmnopqrstuvwxyz',b' '*26)
 def decode(s):
     letters=s.translate(None,b'0123456789\n')
     counts=s.translate(TO_SPACE).split()
-    return b''.join(SINGLE[l]*int(c) for l,c in zip(letters,counts))+b'\n'
+    single=SINGLE
+    return b''.join(single[l]*int(c) for l,c in zip(letters,counts))+b'\n'
 indir=os.environ.get('MAKEFUN_INPUT_DIR','/input')
 outdir=os.environ.get('MAKEFUN_OUTPUT_DIR','/output')
 try:
